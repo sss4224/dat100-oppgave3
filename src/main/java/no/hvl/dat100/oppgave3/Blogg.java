@@ -2,6 +2,7 @@ package no.hvl.dat100.oppgave3;
 
 import no.hvl.dat100.common.TODO;
 import no.hvl.dat100.oppgave1.*;
+import no.hvl.dat100.oppgave2.*;
 
 public class Blogg {
 
@@ -101,8 +102,20 @@ public class Blogg {
 	}
 	
 	public int[] search(String keyword) {
-		
-		throw new UnsupportedOperationException(TODO.method());
+		int[] midlertidigTab = new int[this.nesteledig];
+		int counter = 0;
 
+		for(int i = 0; i < nesteledig; i++){
+			if(this.innlegg[i] instanceof Tekst element){
+				if(element.getTekst().contains(keyword)){
+					midlertidigTab[counter] = element.getId();
+					counter++;
+				}
+			}
+		}
+
+		int[] resultat = java.util.Arrays.copyOf(midlertidigTab, counter);
+
+		return resultat;
 	}
 }
